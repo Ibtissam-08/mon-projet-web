@@ -200,5 +200,22 @@
 <input type="submit" class="btn btn-danger mt-3" value="Voir le score">
 </fieldset>
 </form>
+
+<script language="javascript">
+function TestRegles(){
+var reponse=prompt("Avez-vous le droit de changer d'onglet durant ce quizz? (o/n)");
+if (reponse!=="n"){
+	prompt("Vous allez avoir -2 points dans votre quizz pour suspicion de triche.");}
+if (reponse=="n"){
+prompt("Bonne réponse! :D");}
+
+var reponse2=prompt("Combien il y a t'il de réponses minimales? (en chiffre)");
+if (reponse2!=="1"){
+	prompt("Il y a une ou plusieurs bonne(s) réponse(s) par question D:");}
+if (reponse2=="1"){
+prompt("Bonne réponse! :D");}
+}
+TestRegles();
+</script>
 </body>
 </html>
