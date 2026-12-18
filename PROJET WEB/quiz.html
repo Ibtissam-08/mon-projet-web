@@ -38,12 +38,14 @@
 <li>Aucun document ni aide extérieure n’est autorisé si vous souhaitez tester vos connaissances.</li>
 <li>À la fin du quiz, découvrez votre score et consultez les bonnes réponses.</li>
 </ul>
+<img src="Images/easteregg.gif"  id="easteregg" alt="Easter Egg : Coeur qui bat :))" />
+<img src="Images/bgsquare.PNG"/>
 
 <form class="paragraphs">
 <fieldset class="form-group mb-3">
 <label for="Q1">Question 1 — Les années 80</label>
 <p>Dans les années 80, quel était le principal facteur de risque cardiovasculaire?</p>
-<select class="form-control">
+<select class="form-control" id="Q1">
 <option value="tabac">Le tabagisme</option>
 <option value="acti">Le manque d'activité physique</option>
 <option value="stress">Le stress lié aux écrans</option>
@@ -73,7 +75,7 @@
 <fieldset class="form-group mb-3">
 <label for="Q3">Question 3 — La médecine dans les années 80</label>
 <p>Comment les problèmes cardiaques étaient-ils principalement pris en charge à cette époque?</p>
-<select class="form-control">
+<select class="form-control" id="Q3">
 <option value="prev">Par une prévention personnalisée systématique</option>
 <option value="int">En intervenant surtout lorsque la crise cardiaque survenait</option>
 <option value="ia">Grâce à l'intelligence artificielle</option>
@@ -105,11 +107,11 @@
 <p>Quels contrôles médicaux permettent de surveiller des facteurs de risque cardiovasculaire ?</p>
 <div class="form-check">
 <input type="checkbox" class="form-check-input" id="proteger" name="q5" value="proteger">
-<label class="form-check-label" for="proteger">Les proteger de mémoire uniquement</label>
+<label class="form-check-label" for="proteger">Les tests de mémoire uniquement</label>
 </div>
 <div class="form-check">
 <input type="checkbox" class="form-check-input" id="influencer" name="q5" value="influencer">
-<label class="form-check-label" for="influencer">Les influencer sanguins pour le cholestérol et le diabète</label>
+<label class="form-check-label" for="influencer">les bilans/examens sanguins</label>
 </div>
 <div class="form-check">
 <input type="checkbox" class="form-check-input" id="contribuer" name="q5" value="contribuer">
@@ -117,12 +119,12 @@
 </div>
 <div class="form-check">
 <input type="checkbox" class="form-check-input" id="eliminer" name="q5" value="eliminer">
-<label class="form-check-label" for="eliminer">La eliminer de la tension artérielle</label>
+<label class="form-check-label" for="eliminer">la mesure/surveillance de la tension artérielle</label>
 </div>
 </fieldset>
 <fieldset class="form-group mb-3">
 <label id="Q6">Question 6 — Les gestes qui sauvent</label>
-<p>Quelle action n'aide pas à sauver une personne victime d'un arrêt cardiaque ?</p>
+<p>Quelle action aide à sauver une personne victime d'un arrêt cardiaque ?</p>
 <div class="form-check">
 <input type="radio" class="form-check-input" id="sec" name="secours">
 <label class="form-check-label" for="sec">Pratiquer un massage cardiaque</label>
@@ -156,20 +158,20 @@
 <label id="Q8">Question 8 — Le stress chronique</label>
 <p>Quels effets le stress chronique peut-il avoir sur le système cardiovasculaire ?</p>
 <div class="form-check">
-<input type="checkbox" class="form-check-input" id="proteger" name="q8" value="proteger">
+<input type="checkbox" class="form-check-input" id="protegercontre" name="q8" value="proteger">
 <label class="form-check-label" for="proteger">Il protège systématiquement contre les maladies cardiaques</label>
 </div>
 <div class="form-check">
-<input type="checkbox" class="form-check-input" id="influencer" name="q8" value="influencer">
-<label class="form-check-label" for="influencer">Il peut influencer le rythme cardiaque</label>
+<input type="checkbox" class="form-check-input" id="influencerrythme" name="q8" value="influencerrythme">
+<label class="form-check-label" for="influencerrythme">Il peut influencer le rythme cardiaque</label>
 </div>
 <div class="form-check">
-<input type="checkbox" class="form-check-input" id="contribuer" name="q8" value="contribuer">
+<input type="checkbox" class="form-check-input" id="contribueraug" name="q8" value="contribuer">
 <label class="form-check-label" for="contribuer">Il peut contribuer à une augmentation de la tension artérielle</label>
 </div>
 <div class="form-check">
-<input type="checkbox" class="form-check-input" id="eliminer" name="q8" value="eliminer">
-<label class="form-check-label" for="eliminer">Il élimine les risques liés à la sédentarité</label>
+<input type="checkbox" class="form-check-input" id="eliminerrisques" name="q8" value="eliminerrisques">
+<label class="form-check-label" for="eliminerrisques">Il élimine les risques liés à la sédentarité</label>
 </div>
 </fieldset>
 <fieldset class="form-group mb-3">
@@ -197,7 +199,7 @@
 <p>Quelles innovations pourraient améliorer la prévention et la prise en charge des maladies cardiaques ?</p>
 <label for="reponse">Saisir votre réponse:</label>
 <input type="text" class="form-control" id="q10" name="q10">
-<input type="submit" class="btn btn-danger mt-3" value="Voir le score">
+<input type="button" class="btn btn-danger mt-3" value="Voir le score" onClick="validerquestions()">
 </fieldset>
 </form>
 
@@ -205,7 +207,7 @@
 function TestRegles(){
 var reponse=prompt("Avez-vous le droit de changer d'onglet durant ce quizz? (o/n)");
 if (reponse!=="n"){
-	prompt("Vous allez avoir -2 points dans votre quizz pour suspicion de triche.");}
+	prompt("Mauvaise réponse..");}
 if (reponse=="n"){
 prompt("Bonne réponse! :D");}
 
@@ -215,6 +217,65 @@ if (reponse2!=="1"){
 if (reponse2=="1"){
 prompt("Bonne réponse! :D");}
 }
+
+function validerquestions() {
+if (document.getElementById('Q1').selectedIndex==0) {
+alert('Question 1: Bonne réponse! :D')
+} else {
+alert("Mauvaise réponse.. Réponse(s) correcte(s): 1!");
+}
+
+if (document.getElementById('chol').checked && document.getElementById('aug').checked && !document.getElementById('tens').checked && !document.getElementById('dis').checked) {
+alert('Question 2: Bonne réponse! :D')
+} else {
+alert("Question 2: Mauvaise réponse.. Réponses correctes: 3 et 4!");
+}
+
+if (document.getElementById('Q3').selectedIndex==1) {
+alert('Question 3: Bonne réponse! :D')
+} else {
+alert("Question 3: Mauvaise réponse.. Réponse(s) correcte(s): 2!");
+}
+
+if (document.getElementById('dev').checked && document.getElementById('anti').checked && !document.getElementById('montresco').checked && !document.getElementById('abandon').checked) {
+alert('Question 4: Bonne réponse! :D')
+} else {
+alert("Question 4: Mauvaise réponse.. Réponse(s) correcte(s): 3 et 4!");
+}
+
+if (document.getElementById('influencer').checked && document.getElementById("eliminer").checked && !document.getElementById('proteger').checked && !document.getElementById('contribuer').checked) {
+alert('Question 5: Bonne réponse! :D')
+} else {
+alert("Question 5: Mauvaise réponse.. Réponse(s) correcte(s): 2 et 4!");
+}
+
+if (document.getElementById('sec').checked && !document.getElementById('boire').checked && !document.getElementById('bouger').checked) {
+alert('Question 6: Bonne réponse! :D')
+} else {
+alert("Question 6: Mauvaise réponse.. Réponse(s) correcte(s): 1");
+}
+
+if (document.getElementById('obé').checked && !document.getElementById('evo').checked && !document.getElementById('tab').checked) {
+alert('Question 7: Bonne réponse! :D')
+} else {
+alert("Question 7: Mauvaise réponse.. Réponse(s) correcte(s): 3!");
+}
+
+if (document.getElementById('influencerrythme').checked && document.getElementById('contribueraug').checked && !document.getElementById('protegercontre').checked && !document.getElementById('eliminerrisques').checked) {
+alert('Question 8: Bonne réponse! :D')
+} else {
+alert("Question 8: Mauvaise réponse.. Réponse(s) correcte(s): 2 et 3!");
+}
+
+if (document.getElementById('rep').checked && document.getElementById('detec').checked && !document.getElementById('remplacer').checked && !document.getElementById('garantir').checked) {
+alert('Question 9: Bonne réponse! :D')
+} else {
+alert("Question 9: Mauvaise réponse.. Réponse(s) correcte(s): 1 et 2!");
+}
+
+alert('Si la question 10 contient les termes comme: "intelligence artificielle, télémédecine, objets connectés (montres intelligentes), imagerie médicale avancée, médecine personnalisée", vous avez juste!')
+}
+
 TestRegles();
 </script>
 </body>
